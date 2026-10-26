@@ -54,9 +54,55 @@ public class HSystem {
 	 * @param observer the observer receiving notifications
 	 */
 	public void simulate(SimulationObserver observer){
-		//TODO: to be implemented
+
+		for (Element element : getElements()) {
+			if (element instanceof Source) {
+				simulateElement(element, SimulationObserver.NO_FLOW, observer);
+			}
+		}
+
 	}
 
+	private void simulateElement(Element element, double inFlow, SimulationObserver observer) {
+
+		String name = element.getName();
+
+		if (element instanceof Source) {
+			Source source = (Source) element;
+			double outFlow = source.getFlow();
+
+			observer.notifyFlow("Source", name, SimulationObserver.NO_FLOW, outFlow);
+
+			simulateElement(source.getOutput(), outFlow, observer);
+
+		} else if (element instanceof Tap) {
+			Tap tap = (Tap) element;
+			double outFlow;
+			
+			if (tap.isOpen()) {
+				outFlow = inFlow;
+			} else {
+				outFlow = 0.0;
+			}
+
+			observer.notifyFlow("Tap", name, inFlow, outFlow);
+
+			simulateElement(tap.getOutput(), outFlow, observer);
+
+		} else if (element instanceof Split) {
+			Split split = (Split) element;
+			double outFlow = inFlow / 2.0;
+
+			observer.notifyFlow("Split", name, inFlow, outFlow, outFlow);
+
+			Element[] outputs = split.getOutputs();
+			simulateElement(outputs[0], outFlow, observer);
+			simulateElement(outputs[1], outFlow, observer);
+
+		} else if (element instanceof Sink) {
+			observer.notifyFlow("Sink", name, inFlow, SimulationObserver.NO_FLOW);
+		}
+}
 
 // R4
 	/**

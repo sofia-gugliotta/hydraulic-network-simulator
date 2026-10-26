@@ -13,6 +13,9 @@ public class Tap extends Element {
 	 * Constructor
 	 * @param name name of the tap element
 	 */
+
+	private boolean open;
+
 	public Tap(String name) {
 		super(name);
 	}
@@ -24,7 +27,11 @@ public class Tap extends Element {
 	 * @param open opening status of the tap
 	 */
 	public void setOpen(boolean open){
-		// TODO: to be implemented
+		this.open = open;
+	}
+	
+	public boolean isOpen() {
+		return open;
 	}
 	
 }
