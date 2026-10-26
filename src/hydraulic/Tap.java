@@ -14,7 +14,9 @@ public class Tap extends Element {
 	 * @param name name of the tap element
 	 */
 	public Tap(String name) {
+		super(name);
 	}
+
 
 	/**
 	 * Set whether the tap is open or not. The status is used during the simulation.
