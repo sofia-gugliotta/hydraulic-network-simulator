@@ -10,6 +10,19 @@ public class Sink extends Element {
 	 * Constructor
 	 * @param name name of the sink element
 	 */
+
 	public Sink(String name) {
+		super(name);
 	}
+
+	@Override 
+	public void connect(Element elem) {
+
+	}
+
+	@Override 
+	public Element getOutput() {
+		return null;
+	}
+
 }

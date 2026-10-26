@@ -13,8 +13,11 @@ public class HSystem {
 	 * 
 	 * @param elem the new element to be added to the system
 	 */
+	Element[] elements = new Element[100];
+	int elementCount = 0;
+
 	public void addElement(Element elem){
-		//TODO: to be implemented
+		elements[elementCount++] = elem;
 	}
 
 	/**
@@ -23,8 +26,7 @@ public class HSystem {
 	 * @return count of elements
 	 */
 	public int size() {
-        // TODO: to be implemented
-		return -1;
+        return elementCount;
     }
 
 	/**
@@ -34,8 +36,11 @@ public class HSystem {
 	 * 							the number of added elements
 	 */
 	public Element[] getElements(){
-		//TODO: to be implemented
-		return null;
+		Element[] systemElements = new Element[elementCount];
+		for (int i = 0; i < elementCount; i++){
+			systemElements[i] = elements[i];
+		}
+		return systemElements;
 	}
 
 // R2

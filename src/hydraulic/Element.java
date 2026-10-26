@@ -18,8 +18,15 @@ public abstract class Element {
 	 * 
 	 * @return the name of the element
 	 */
+	private String name;
+	private Element output;
+
+	public Element(String name) {
+		this.name = name;
+	}
+
 	public String getName() {
-		return null;
+		return this.name;
 	}
 	
 	/**
@@ -32,7 +39,7 @@ public abstract class Element {
 	 * @param elem the element that will be placed downstream
 	 */
 	public void connect(Element elem) {
-		// does nothing by default
+		this.output = elem;
 	}
 	
 	/**
@@ -52,7 +59,7 @@ public abstract class Element {
 	 * @return downstream element
 	 */
 	public Element getOutput(){
-		return null;
+		return this.output;
 	}
 
 	/**
