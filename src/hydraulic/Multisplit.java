@@ -14,10 +14,27 @@ public class Multisplit extends Split {
 	 * @param name the name of the multi-split element
 	 * @param numOutput the number of outputs
 	 */
+
+	private int numOutput;
+	private Element[] outputs;
+	private double[] proportions;
+
 	public Multisplit(String name, int numOutput) {
 		super(name);
+		this.numOutput = numOutput;
+		this.outputs = new Element[numOutput];
+		this.proportions = new double[numOutput];
+	}
+
+	@Override 
+	public void connect(Element elem, int index) {
+		outputs[index] = elem;
 	}
 	
+	@Override 
+	public Element[] getOutputs() {
+		return outputs;
+	}
 	/**
 	 * Define the proportion of the output flows w.r.t. the input flow.
 	 * 
@@ -28,7 +45,11 @@ public class Multisplit extends Split {
 	 * @param proportions the proportions of flow for each output
 	 */
 	public void setProportions(double... proportions) {
-		// TODO: to be implemented
+		this.proportions = proportions.clone();
 	}
 	
+	public double[] getProportions(double... proportions) {
+		return this.proportions.clone();
+	}
+
 }
