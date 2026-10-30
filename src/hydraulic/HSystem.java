@@ -89,7 +89,7 @@ public class HSystem {
 
 			simulateElement(tap.getOutput(), outFlow, observer);
 
-		} else if (element instanceof Split) {
+		} else if (element instanceof Split && !(element instanceof Multisplit)) {
 			Split split = (Split) element;
 			double outFlow = inFlow / 2.0;
 
@@ -101,6 +101,25 @@ public class HSystem {
 
 		} else if (element instanceof Sink) {
 			observer.notifyFlow("Sink", name, inFlow, SimulationObserver.NO_FLOW);
+		
+		} else if (element instanceof Multisplit) {
+			Multisplit msplit = (Multisplit) element;
+			Element[] outputs = msplit.getOutputs();
+			double[] proportions = msplit.getProportions();
+			double[] outFlows = new double[outputs.length];
+
+			for (int i=0; i< outputs.length; i++) {
+				outFlows[i] = inFlow * proportions[i];
+			}
+
+			observer.notifyFlow("Multisplit", name, inFlow, outFlows);
+
+			for (int i = 0; i < outputs.length; i++) {
+				if (outputs[i] != null) {
+					simulateElement(outputs[i], outFlows[i], observer);
+				}
+			}
+
 		}
 }
 
