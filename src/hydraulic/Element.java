@@ -20,6 +20,7 @@ public abstract class Element {
 	 */
 	private String name;
 	private Element output;
+	private double maxFlow;
 
 	public Element(String name) {
 		this.name = name;
@@ -77,7 +78,11 @@ public abstract class Element {
 	 * @param maxFlow maximum allowed input flow
 	 */
 	public void setMaxFlow(double maxFlow) {
-		// does nothing by default
+		this.maxFlow = maxFlow;
+	}
+
+	public double getMaxFlow() {
+		return maxFlow;
 	}
 
 	@Override
