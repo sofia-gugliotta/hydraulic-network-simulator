@@ -129,8 +129,59 @@ public class HSystem {
 	 * with the given name from the system
 	 */
 	public boolean deleteElement(String name) {
-		//TODO: to be implemented
-		return false;
+
+		int index = 0;
+
+		for (int i = 0; i < elements.length; i++) {
+			if (elements[i].getName().equals(name)) {
+				index = i;
+				break;
+			}
+		}
+
+		Element toRemove = elements[index];
+		Element downstream = null;
+
+		if (toRemove instanceof Split) {
+			int connected = 0;
+			for (Element output : toRemove.getOutputs()) {
+				if (output != null) {
+					connected++;
+					downstream = output;
+				}
+			}
+			if (connected > 1) {
+				return false;
+			}
+		
+		} else {
+			downstream = toRemove.getOutput();
+		}
+	
+		for (int i = 0; i < elements.length; i++) {
+			Element current = elements[i];
+			if (current == null || current == toRemove) {
+				continue;
+			}
+			if (current instanceof Split) {
+				Element[] outputs = current.getOutputs();
+				for (int j = 0; j < outputs.length; j++) {
+					if (outputs[j] == toRemove) {
+						current.connect(downstream, j);
+					}
+				}
+			} else if (current.getOutput() == toRemove) {
+				current.connect(downstream);
+			}
+		}
+	
+		for (int i = index; i < elements.length - 1; i++) {
+			elements[i] = elements[i + 1];
+		}
+		
+		elements[elements.length - 1] = null;
+		return true;
+
 	}
 
 // R5
