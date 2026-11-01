@@ -31,4 +31,9 @@ public class Source extends Element {
 		return flow;
 	}
 
+	@Override
+	public void setMaxFlow(double maxFlow) {
+    	// No effect for a Source
+	}
+
 }

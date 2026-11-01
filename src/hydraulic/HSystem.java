@@ -194,7 +194,71 @@ public class HSystem {
 	 * system must be defined.
 	 */
 	public void simulate(SimulationObserver observer, boolean enableMaxFlowCheck) {
-		//TODO: to be implemented
+		for (Element element : elements) {
+			if (element instanceof Source) {
+				simulateElement(element, 0.0, observer, enableMaxFlowCheck);
+			}
+		}
+	}
+
+	private void simulateElement(Element element, double inFlow, SimulationObserver observer, boolean enableMaxFlowCheck) {
+
+    	if (element == null) {
+        	return;
+    	}
+
+    	String name = element.getName();
+
+    	if (enableMaxFlowCheck && !(element instanceof Source) && inFlow > element.getMaxFlow()) {
+        	observer.notifyFlowError(element.getClass().getSimpleName(), name, inFlow, element.getMaxFlow());
+    	}
+
+    	if (element instanceof Source) {
+        	Source source = (Source) element;
+        	double outFlow = source.getFlow();
+
+        	observer.notifyFlow("Source", name, SimulationObserver.NO_FLOW, outFlow);
+        	simulateElement(source.getOutput(), outFlow, observer, enableMaxFlowCheck);
+
+    	} else if (element instanceof Tap) {
+        	Tap tap = (Tap) element;
+        	double outFlow = tap.isOpen() ? inFlow : 0.0;
+
+        	observer.notifyFlow("Tap", name, inFlow, outFlow);
+        	simulateElement(tap.getOutput(), outFlow, observer, enableMaxFlowCheck);
+
+    	} else if (element instanceof Multisplit) {
+        // Check Multisplit before Split because it extends Split.
+        	Multisplit multi = (Multisplit) element;
+        	Element[] outputs = multi.getOutputs();
+        	double[] proportions = multi.getProportions();
+        	double[] outFlows = new double[outputs.length];
+
+        	for (int i = 0; i < outputs.length; i++) {
+            	outFlows[i] = inFlow * proportions[i];
+        	}
+
+        	observer.notifyFlow("Multisplit", name, inFlow, outFlows);
+
+        	for (int i = 0; i < outputs.length; i++) {
+            	simulateElement(outputs[i], outFlows[i], observer, enableMaxFlowCheck);
+        	}
+
+    	} else if (element instanceof Split) {
+        	Split split = (Split) element;
+        	Element[] outputs = split.getOutputs();
+        	double outFlow = inFlow / 2.0;
+
+        	observer.notifyFlow("Split", name, inFlow, outFlow, outFlow);
+
+        	for (Element output : outputs) {
+            	simulateElement(output, outFlow, observer, enableMaxFlowCheck);
+        	}
+
+		} else if (element instanceof Sink) {
+        observer.notifyFlow("Sink", name, inFlow,SimulationObserver.NO_FLOW);
+    	}
+	
 	}
 
 }
