@@ -130,13 +130,17 @@ public class HSystem {
 	 */
 	public boolean deleteElement(String name) {
 
-		int index = 0;
+		int index = -1;
 
-		for (int i = 0; i < elements.length; i++) {
-			if (elements[i].getName().equals(name)) {
+		for (int i = 0; i < elementCount; i++) {
+			if (elements[i] != null && elements[i].getName().equals(name)) {
 				index = i;
 				break;
 			}
+		}
+		
+		if (index == -1) {
+			return false;
 		}
 
 		Element toRemove = elements[index];
@@ -175,11 +179,13 @@ public class HSystem {
 			}
 		}
 	
-		for (int i = index; i < elements.length - 1; i++) {
+		for (int i = index; i < elementCount - 1; i++) {
 			elements[i] = elements[i + 1];
 		}
 		
-		elements[elements.length - 1] = null;
+		elements[elementCount - 1] = null;
+		elementCount--;
+		
 		return true;
 
 	}
